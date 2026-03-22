@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="color_start">#2ECC71</color>
+    <color name="color_stop">#E74C3C</color>
+    <color name="colorPrimary">#1a1a2e</color>
+    <color name="colorPrimaryVariant">#16213e</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+</resources>

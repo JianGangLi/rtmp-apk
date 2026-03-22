@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0f0f1a">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- ══ RTMP 地址 ══ -->
+        <TextView style="@style/LabelText" android:text="📡  推流地址（RTMP URL）" android:layout_marginTop="8dp"/>
+        <EditText
+            android:id="@+id/etUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="rtmp://192.168.x.x:1935/live/streamkey"
+            android:hintTextColor="#555555"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:background="@drawable/input_bg"
+            android:padding="12dp"
+            android:inputType="textUri"
+            android:singleLine="true"/>
+
+        <View style="@style/Divider"/>
+
+        <!-- ══ 画面分辨率 ══ -->
+        <TextView style="@style/LabelText" android:text="📐  画面分辨率"/>
+        <Spinner android:id="@+id/spinnerRes" style="@style/SpinnerStyle"/>
+
+        <!-- ══ 视频码率 ══ -->
+        <TextView style="@style/LabelText" android:text="🎬  视频码率" android:layout_marginTop="16dp"/>
+        <Spinner android:id="@+id/spinnerVideo" style="@style/SpinnerStyle"/>
+
+        <!-- ══ 帧率 ══ -->
+        <TextView style="@style/LabelText" android:text="🎞  帧率（FPS）" android:layout_marginTop="16dp"/>
+        <Spinner android:id="@+id/spinnerFps" style="@style/SpinnerStyle"/>
+
+        <!-- ══ 音频码率 ══ -->
+        <TextView style="@style/LabelText" android:text="🔊  音频码率" android:layout_marginTop="16dp"/>
+        <Spinner android:id="@+id/spinnerAudio" style="@style/SpinnerStyle"/>
+
+        <View style="@style/Divider"/>
+
+        <!-- ══ 摄像头开关 ══ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="📷  叠加摄像头画面"
+                android:textColor="#AAAAAA"
+                android:textSize="13sp"/>
+            <Switch
+                android:id="@+id/switchCamera"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:thumbTint="#2ECC71"
+                android:trackTint="#1a3a2a"/>
+        </LinearLayout>
+
+        <!-- 前/后摄像头切换（摄像头开启时才显示） -->
+        <LinearLayout
+            android:id="@+id/rowCameraFace"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/input_bg"
+            android:padding="12dp"
+            android:layout_marginTop="8dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="摄像头："
+                android:textColor="#888888"
+                android:textSize="13sp"
+                android:layout_marginEnd="12dp"/>
+
+            <RadioGroup
+                android:id="@+id/rgCameraFace"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbFront"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="前置"
+                    android:textColor="#CCCCCC"
+                    android:buttonTint="#2ECC71"
+                    android:checked="true"
+                    android:layout_marginEnd="16dp"/>
+
+                <RadioButton
+                    android:id="@+id/rbBack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="后置"
+                    android:textColor="#CCCCCC"
+                    android:buttonTint="#2ECC71"/>
+            </RadioGroup>
+        </LinearLayout>
+
+        <View style="@style/Divider"/>
+
+        <!-- ══ 实时预览 ══ -->
+        <TextView
+            android:id="@+id/tvPreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:lineSpacingMultiplier="1.7"
+            android:background="@drawable/input_bg"
+            android:padding="14dp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- ══ 保存按钮 ══ -->
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="💾  保存设置"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2ECC71"
+            android:stateListAnimator="@null"
+            android:layout_marginBottom="32dp"/>
+
+    </LinearLayout>
+</ScrollView>
